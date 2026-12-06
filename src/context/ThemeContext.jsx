@@ -1,18 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getSavedTheme, saveTheme } from '../services/portalStorage';
-
-const ThemeContext = createContext(null);
+import { useCallback, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleTheme as toggleThemeAction } from '../store/slices/themeSlice';
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getSavedTheme);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      saveTheme(next);
-      return next;
-    });
-  }, []);
+  const theme = useSelector((state) => state.theme.mode);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -23,15 +14,15 @@ export function ThemeProvider({ children }) {
     }
   }, [theme]);
 
-  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
-
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return children;
 }
 
 export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
+  const dispatch = useDispatch();
+  const theme = useSelector((state) => state.theme.mode);
+  const toggleTheme = useCallback(() => {
+    dispatch(toggleThemeAction());
+  }, [dispatch]);
+
+  return { theme, toggleTheme };
 }
