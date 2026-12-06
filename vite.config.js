@@ -10,6 +10,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (id.includes('@reduxjs/toolkit') || id.includes('react-redux') || id.includes('redux')) {
+              return 'redux-vendor';
+            }
             if (id.includes('react-router')) return 'router-vendor';
             if (id.includes('react-dom') || id.includes('react')) return 'react-vendor';
           }
