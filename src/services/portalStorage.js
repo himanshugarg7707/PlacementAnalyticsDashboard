@@ -36,3 +36,36 @@ export function saveShortlist(companyIds) {
     // Shortlisting still works until the page is refreshed.
   }
 }
+
+export function getPortalList(key) {
+  const list = readJson(key, []);
+  return Array.isArray(list) ? list : [];
+}
+
+export function savePortalValue(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function getSavedFilters() {
+  const filters = readJson('placement_directory_filters', null);
+  return {
+    sector: filters?.sector || 'All',
+    branch: filters?.branch || 'All',
+    ctcRange: filters?.ctcRange || 'All',
+  };
+}
+
+const COLLEGE_KEY = 'placement_selected_college';
+
+export function getSavedCollege() {
+  return readJson(COLLEGE_KEY, null);
+}
+
+export function saveCollege(collegeId) {
+  return savePortalValue(COLLEGE_KEY, collegeId);
+}
