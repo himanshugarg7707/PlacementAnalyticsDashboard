@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { companies, branches, collegeInfo, sectorWiseData, yearWiseTrend } from '../../data/placementData';
 import { getBranchPlacementRate, getPercentChange, getPlacementRate } from '../../utils/placementCalculations';
+import CompanyLogo from '../CompanyLogo';
 
 export default function PlacementInsights({ onSelectCompany, onOpenQuestions, showToast }) {
   const [insightFilter, setInsightFilter] = useState('all');
@@ -236,6 +237,7 @@ export default function PlacementInsights({ onSelectCompany, onOpenQuestions, sh
                   onClick={() => onSelectCompany?.(c)}
                 >
                   <span className="lb-rank font-mono">{i + 1}</span>
+                  <CompanyLogo company={c} size={32} />
                   <div className="lb-info">
                     <span className="lb-name">{c.name}</span>
                     <span className="lb-sector-tag">{c.sector}</span>
@@ -256,6 +258,7 @@ export default function PlacementInsights({ onSelectCompany, onOpenQuestions, sh
                   onClick={() => onSelectCompany?.(c)}
                 >
                   <span className="lb-rank font-mono">{i + 1}</span>
+                  <CompanyLogo company={c} size={32} />
                   <div className="lb-info">
                     <span className="lb-name">{c.name}</span>
                     <span className="lb-sector-tag">₹{c.ctc} LPA • {c.sector}</span>
