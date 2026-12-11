@@ -1,6 +1,7 @@
 // Contributor: Alankrit Narang & Placement Team - Navigation Bar Component
 // Feature: Scroll-aware animations, theme toggle, sleek active states
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import PlacementAnalyticsLogo from './PlacementAnalyticsLogo';
 
 export default function Navbar({
   activeTab,
@@ -8,6 +9,7 @@ export default function Navbar({
   onTabSelect,
   shortlistedCount = 0,
   onChangeCollege,
+  collegeName,
   onLogin,
   onOpenQuestions,
   user = null,
@@ -21,6 +23,29 @@ export default function Navbar({
   ],
 }) {
   const [scrolled, setScrolled] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
+  const profileButton = useRef(null);
+  const campusInitials = (collegeName || 'Campus').split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+  const initial = (user?.name?.trim() || user?.email || 'User').charAt(0).toUpperCase();
+
+  useEffect(() => {
+    function closeOutside(event) {
+      if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
+    }
+    function closeOnEscape(event) {
+      if (event.key === 'Escape' && profileOpen) {
+        setProfileOpen(false);
+        profileButton.current?.focus();
+      }
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [profileOpen]);
 
   // Scroll detection for navbar shrink/glass elevation
   useEffect(() => {
@@ -55,13 +80,7 @@ export default function Navbar({
           title="Placement Analytics"
           aria-label="Placement Analytics, go to the top of the page"
         >
-          <svg className="nav-brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-            <path d="M4 23h20" />
-            <path d="M7 20v-5M13 20v-9M19 20V7" />
-            <path d="m5 12 6-4 5 2 7-6" />
-            <path d="M18 4h5v5" />
-          </svg>
-          <span className="nav-brand-wordmark">Placement <strong>Analytics</strong></span>
+          <PlacementAnalyticsLogo />
         </button>
 
         {/* Center Navigation Tabs */}
@@ -141,28 +160,24 @@ export default function Navbar({
               className="btn-change-college"
               onClick={onChangeCollege}
               title="Switch College / Campus"
-              aria-label="Change College"
+              aria-label={`Change college, current college: ${collegeName}`}
+              aria-haspopup="dialog"
             >
-              <span className="btn-change-college-label">Change campus</span>
-              <span className="btn-change-college-badge">Preview</span>
+              <span className="btn-change-college-label">Campus</span>
+              <span className="btn-change-college-badge" aria-hidden="true">{campusInitials}</span>
             </button>
           )}
 
           {/* User Profile or Login */}
           {user ? (
-            <div className="nav-user-profile">
-              <span className="nav-user-badge">
-                <span>{user.role === 'admin' ? '🛡️' : user.role === 'recruiter' ? '🏢' : '🎓'}</span>
-                <span>{user.name ? user.name.split(' ')[0] : 'User'}</span>
-              </span>
-              <button
-                type="button"
-                className="btn-logout font-mono"
-                onClick={onLogout}
-                title="Log Out of Portal"
-              >
-                Logout
-              </button>
+            <div className="nav-user-profile" ref={profileRef} onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setProfileOpen(false);
+            }}>
+              <button ref={profileButton} type="button" className="nav-avatar" aria-label={`Account options for ${user.name || user.email || 'User'}`} aria-expanded={profileOpen} aria-controls="account-dropdown" onClick={() => setProfileOpen(!profileOpen)}>{initial}</button>
+              {profileOpen && <div id="account-dropdown" className="nav-account-dropdown">
+                <span className="nav-account-name">{user.name || user.email}</span>
+                <button type="button" onClick={() => { setProfileOpen(false); onLogout?.(); }}>Logout</button>
+              </div>}
             </div>
           ) : (
             onLogin && (
