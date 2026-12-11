@@ -5,6 +5,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getRegisteredUsers, saveRegisteredUsers } from '../services/authStorage';
+import { validateAuthForm } from '../utils/validation';
+import PlacementAnalyticsLogo from './PlacementAnalyticsLogo';
 import './LoginPage.css';
 
 export default function LoginPage({ onLoginSuccess }) {
@@ -73,33 +75,7 @@ export default function LoginPage({ onLoginSuccess }) {
   };
 
   const validateForm = () => {
-    const errs = {};
-    const emailKey = formData.email.trim().toLowerCase();
-
-    if (mode === 'register') {
-      if (!formData.name.trim()) {
-        errs.name = 'Full name is required';
-      }
-    }
-
-    if (!emailKey) {
-      errs.email = 'Email or Roll Number is required';
-    } else if (emailKey.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailKey)) {
-      errs.email = 'Please enter a valid email format';
-    }
-
-    if (!formData.password) {
-      errs.password = 'Password is required';
-    } else if (formData.password.length < 4) {
-      errs.password = 'Password must be at least 4 characters';
-    }
-
-    if (mode === 'register') {
-      if (formData.password !== formData.confirmPassword) {
-        errs.confirmPassword = 'Passwords do not match';
-      }
-    }
-
+    const errs = validateAuthForm(formData, mode);
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -207,13 +183,14 @@ export default function LoginPage({ onLoginSuccess }) {
     <div className="login-viewport">
       {/* Top Navbar */}
       <header className="login-top-bar">
-        <div className="login-bar-brand" onClick={() => navigate('/')}>
-          <div className="login-bar-logo font-mono">IITB</div>
-          <div className="login-bar-title-group">
-            <span className="login-bar-title">IIT Bombay</span>
-            <span className="login-bar-sub">Placement Records 2024–25</span>
-          </div>
-        </div>
+        <button
+          type="button"
+          className="login-bar-brand"
+          onClick={() => navigate('/')}
+          aria-label="Placement Analytics, return to the dashboard"
+        >
+          <PlacementAnalyticsLogo />
+        </button>
 
         <button
           type="button"
@@ -282,7 +259,7 @@ export default function LoginPage({ onLoginSuccess }) {
                       ref={primaryInputRef}
                       id="regName"
                       type="text"
-                      placeholder="e.g. Himanshu Garg"
+                      placeholder="e.g. abc xyz"
                       value={formData.name}
                       onChange={(e) => handleInputChange('name', e.target.value)}
                       className={errors.name ? 'input-error' : ''}
@@ -407,7 +384,7 @@ export default function LoginPage({ onLoginSuccess }) {
             </form>
 
             <div className="login-bottom-note">
-              Indian Institute of Technology Bombay • Training &amp; Placement Cell
+               • Training &amp; Placement Cell
             </div>
           </div>
 

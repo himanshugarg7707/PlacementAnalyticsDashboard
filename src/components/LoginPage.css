@@ -24,36 +24,21 @@
 }
 
 .login-bar-brand {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: #f3f4f6;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
   cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
-.login-bar-logo {
-  background: #cce7eb;
-  color: #07090d;
-  font-weight: 800;
-  font-size: 13px;
-  padding: 5px 9px;
-  border-radius: 6px;
-  letter-spacing: 0.5px;
-}
-
-.login-bar-title-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.login-bar-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.login-bar-sub {
-  font-size: 11px;
-  color: #94a3b8;
+.login-bar-brand:hover {
+  opacity: .88;
 }
 
 .login-bar-back-btn {
