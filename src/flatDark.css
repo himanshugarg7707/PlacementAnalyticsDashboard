@@ -377,8 +377,7 @@
 }
 .portal-container.theme-light .nav-brand,
 .portal-container.theme-light .nav-brand:hover { background: transparent !important; color: var(--portal-ink) !important; }
-.portal-container.theme-light .nav-brand-mark { stroke: var(--portal-accent) !important; }
-.portal-container.theme-light .nav-brand-wordmark { color: var(--portal-ink) !important; }
+.portal-container.theme-light .placement-analytics-mark { stroke: var(--portal-accent) !important; }
 .portal-container.theme-light .nav-tab-btn.active { color: var(--portal-ink) !important; }
 .portal-container.theme-light .nav-tab-btn { color: var(--portal-muted) !important; }
 .portal-container.theme-light .nav-tab-btn.active { background: var(--portal-raised) !important; border-color: var(--portal-line) !important; }
@@ -508,6 +507,38 @@
 .portal-container.theme-light .footer-tagline,
 .portal-container.theme-light .footer-link-btn { color: var(--portal-muted) !important; }
 .portal-container.theme-light .modal-overlay { background: rgba(20, 25, 22, .58) !important; }
+.portal-container.theme-light .top-questions-modal-card.clean-tq-modal {
+  background: var(--portal-surface) !important;
+  border-color: var(--portal-line-strong) !important;
+  box-shadow: 0 20px 60px rgba(24, 34, 27, .18) !important;
+}
+.portal-container.theme-light .clean-tq-header,
+.portal-container.theme-light .clean-tq-footer { background: var(--portal-surface) !important; border-color: var(--portal-line) !important; }
+.portal-container.theme-light .clean-tq-controls,
+.portal-container.theme-light .clean-tq-company-tabs { background: var(--portal-raised) !important; border-color: var(--portal-line) !important; }
+.portal-container.theme-light .clean-tq-title,
+.portal-container.theme-light .clean-q-company-name,
+.portal-container.theme-light .clean-q-statement,
+.portal-container.theme-light .clean-q-answer-heading { color: var(--portal-ink) !important; }
+.portal-container.theme-light .clean-tq-subtitle,
+.portal-container.theme-light .clean-tq-count,
+.portal-container.theme-light .clean-q-topic,
+.portal-container.theme-light .clean-q-complexity { color: var(--portal-muted) !important; }
+.portal-container.theme-light .clean-tq-search-box,
+.portal-container.theme-light .clean-tq-select,
+.portal-container.theme-light .clean-tq-company-chip,
+.portal-container.theme-light .clean-q-copy-btn { background: #fff !important; border-color: var(--portal-line) !important; color: var(--portal-ink-soft) !important; }
+.portal-container.theme-light .clean-tq-search-input { color: var(--portal-ink) !important; }
+.portal-container.theme-light .clean-tq-search-input::placeholder { color: var(--portal-muted) !important; }
+.portal-container.theme-light .clean-tq-company-chip.active { background: var(--portal-accent) !important; border-color: var(--portal-accent) !important; color: #fff !important; }
+.portal-container.theme-light .clean-q-card { background: #fff !important; border-color: var(--portal-line) !important; }
+.portal-container.theme-light .clean-q-card:hover { background: var(--portal-raised) !important; border-color: var(--portal-line-strong) !important; }
+.portal-container.theme-light .clean-q-answer-panel { background: var(--portal-raised) !important; border-color: var(--portal-line) !important; }
+.portal-container.theme-light .clean-q-approach { color: var(--portal-ink-soft) !important; }
+.portal-container.theme-light .clean-q-bottom { border-color: var(--portal-line) !important; }
+.portal-container.theme-light .clean-q-toggle-btn { color: var(--portal-accent) !important; }
+.portal-container.theme-light .clean-q-toggle-btn:hover { color: var(--portal-ink) !important; }
+.portal-container.theme-light .clean-q-copy-btn:hover { background: var(--portal-raised) !important; color: var(--portal-ink) !important; }
 .portal-container.theme-light .modal-sub-tabs,
 .portal-container.theme-light .modal-footer { background: var(--portal-raised) !important; border-color: var(--portal-line) !important; }
 .portal-container.theme-light .modal-company-name,
@@ -613,4 +644,22 @@
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* Compact campus picker and account dropdown. */
+.portal-container .btn-change-college { gap: 6px; padding: 8px 10px; max-width: 205px; }
+.portal-container .btn-change-college-badge { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portal-container .nav-user-profile { position: relative; flex-shrink: 0; }
+.portal-container .nav-avatar { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--portal-line-strong); border-radius: 50%; background: var(--portal-accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.portal-container .nav-account-dropdown { position: absolute; top: calc(100% + 12px); right: 0; z-index: 100; display: grid; gap: 6px; min-width: 170px; padding: 10px; border: 1px solid var(--portal-line); border-radius: 12px; background: var(--portal-surface); color: var(--portal-ink); box-shadow: 0 8px 24px #0003; }
+.portal-container .nav-account-name { padding: 6px 8px; font-size: .85rem; overflow-wrap: anywhere; }
+.portal-container .nav-account-dropdown button { padding: 9px 12px; border: 0; border-radius: 8px; background: var(--portal-raised); color: var(--portal-ink); text-align: left; cursor: pointer; font: inherit; }
+@media(max-width:700px) { .portal-container .btn-change-college { width: 54px; padding: 0; } }
+
+.portal-container .btn-change-college { display: inline-flex; align-items: center; gap: 8px; width: auto; max-width: none; padding: 6px 10px; color: var(--portal-ink); }
+.portal-container .btn-change-college-badge { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; max-width: none; padding: 0; border: 1px solid var(--portal-line-strong); border-radius: 50%; background: var(--portal-raised); color: var(--portal-accent); font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+@media(max-width:700px) {
+  .portal-container .btn-change-college { width: 42px; padding: 4px; justify-content: center; }
+  .portal-container .btn-change-college-badge { display: grid; }
+  .portal-container .btn-change-college::after { content: none; }
 }
