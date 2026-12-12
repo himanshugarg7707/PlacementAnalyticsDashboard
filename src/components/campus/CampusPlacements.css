@@ -1,0 +1,387 @@
+.campus-placements {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 115px;
+}
+
+.campus-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--portal-surface);
+  color: var(--portal-ink);
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-lg);
+}
+
+.campus-placements h2,
+.campus-panel h3,
+.campus-panel p,
+.campus-panel dl,
+.campus-panel dd {
+  margin: 0;
+}
+
+.campus-panel p,
+.campus-metrics dt,
+.campus-panel-sub {
+  color: var(--portal-ink-soft);
+}
+
+.campus-panel-sub {
+  font-size: 0.9rem;
+}
+
+.campus-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.campus-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.campus-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.campus-report-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.campus-official-badge {
+  color: var(--portal-positive, #83a991);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.campus-source {
+  display: grid;
+  gap: 3px;
+  font-size: 0.85rem;
+}
+
+.campus-source a {
+  width: fit-content;
+  color: var(--portal-accent);
+  text-decoration: underline;
+}
+
+.campus-search {
+  display: grid;
+  gap: 5px;
+  min-width: 220px;
+}
+
+.campus-search span {
+  font-size: 0.82rem;
+  color: var(--portal-muted);
+}
+
+.campus-search input,
+.campus-search select {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--portal-ink);
+  background: var(--portal-field);
+  font: inherit;
+}
+
+.campus-count-status {
+  font-size: 0.9rem;
+  color: var(--portal-muted);
+}
+
+/* Uniform Recruiter Card Grid */
+.campus-recruiters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.campus-recruiter-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-md, 10px);
+  background: var(--portal-raised);
+  min-height: 185px;
+}
+
+.campus-recruiter-top {
+  display: grid;
+  gap: 10px;
+}
+
+.campus-recruiter-meta {
+  display: grid;
+  gap: 4px;
+}
+
+.campus-recruiter-pkg {
+  font-size: 0.98rem;
+  color: var(--portal-ink);
+}
+
+.campus-recruiter-offers {
+  font-size: 0.82rem;
+  color: var(--portal-muted);
+  line-height: 1.4;
+}
+
+.campus-recruiter-footer {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--portal-line);
+}
+
+/* Uniform Dropdown Box for Links */
+.campus-dropdown-box {
+  position: relative;
+  display: inline-grid;
+  gap: 6px;
+}
+
+.campus-card-links-wrap {
+  display: grid;
+  gap: 6px;
+}
+
+.portal-container .campus-dropdown-trigger,
+.portal-container .campus-links-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--portal-surface);
+  color: var(--portal-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.portal-container .campus-dropdown-trigger:hover,
+.portal-container .campus-links-toggle:hover {
+  background: var(--portal-hover);
+  color: var(--portal-ink);
+}
+
+.campus-dropdown-caret {
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+
+.campus-dropdown-caret.is-open {
+  transform: rotate(180deg);
+}
+
+.campus-dropdown-menu,
+.campus-links-dropdown {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-sm);
+  background: var(--portal-surface);
+  list-style: none;
+  margin: 0;
+}
+
+.campus-dropdown-item {
+  display: grid;
+  gap: 2px;
+  font-size: 0.82rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--portal-line);
+}
+
+.campus-dropdown-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.campus-dropdown-item a,
+.campus-links-dropdown a {
+  width: fit-content;
+  color: var(--portal-accent);
+  text-decoration: underline;
+  font-size: 0.82rem;
+}
+
+.campus-dropdown-item span {
+  color: var(--portal-muted);
+}
+
+/* Metrics & Insights Grids */
+.campus-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+}
+
+.campus-metrics > div {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-sm);
+  background: var(--portal-raised);
+}
+
+.campus-metrics dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.campus-insights-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+
+.campus-bar-list {
+  display: grid;
+  gap: 10px;
+}
+
+.portal-container .campus-bar-row {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-sm);
+  background: var(--portal-raised);
+  color: var(--portal-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.portal-container .campus-bar-row:hover {
+  background: var(--portal-hover);
+}
+
+.campus-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.campus-bar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--portal-ink);
+}
+
+.campus-bar-head > span.font-mono {
+  color: var(--portal-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.campus-bar-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--portal-line);
+  overflow: hidden;
+}
+
+.campus-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--portal-accent);
+}
+
+.campus-bar-fill.is-secondary {
+  background: var(--portal-positive, #83a991);
+}
+
+.campus-prep-callout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.campus-prep-callout .btn-primary {
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campus-table-wrap {
+  overflow-x: auto;
+}
+
+.campus-table-wrap table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.campus-table-wrap th,
+.campus-table-wrap td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--portal-line);
+}
+
+.portal-container .campus-company-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  color: var(--portal-ink);
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.portal-container .campus-company-button:hover {
+  background: var(--portal-hover);
+}
+
+.portal-container .demo-label {
+  color: var(--portal-accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+}

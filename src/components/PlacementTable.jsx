@@ -1,7 +1,9 @@
 // Contributor: Diya Arora - Placement Records Table
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { companies, collegeInfo } from '../data/placementData';
 import CompanyLogo from './CompanyLogo';
+import { getSavedFilters, savePortalValue } from '../services/portalStorage';
+import PlacementSource from './student/PlacementSource';
 
 export default function PlacementTable({
   searchTerm,
@@ -14,13 +16,20 @@ export default function PlacementTable({
   onSelectCompany,
   onOpenQuestions,
 }) {
-  const [selectedSector, setSelectedSector] = useState('All');
-  const [selectedBranch, setSelectedBranch] = useState('All');
-  const [ctcRange, setCtcRange] = useState('All');
+  const [savedFilters] = useState(getSavedFilters);
+  const [selectedSector, setSelectedSector] = useState(savedFilters.sector);
+  const [selectedBranch, setSelectedBranch] = useState(savedFilters.branch);
+  const [ctcRange, setCtcRange] = useState(savedFilters.ctcRange);
   const [sortField, setSortField] = useState('ctc');
   const [sortDir, setSortDir] = useState('desc');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+  const searchInputRef = useRef(null);
+
+  const handleClearSearch = useCallback(() => {
+    setSearchTerm('');
+    searchInputRef.current?.focus();
+  }, [setSearchTerm]);
 
   const uniqueSectors = useMemo(() => {
     const set = new Set(companies.map((c) => c.sector));
@@ -182,6 +191,7 @@ export default function PlacementTable({
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input
+            ref={searchInputRef}
             type="text"
             className="hero-search-input"
             placeholder="Search company (Google, Microsoft), branch (CSE, EE), or sector..."
@@ -192,7 +202,7 @@ export default function PlacementTable({
           {searchTerm && (
             <button
               className="clear-btn"
-              onClick={() => setSearchTerm('')}
+              onClick={handleClearSearch}
               aria-label="Clear search query"
             >
               ✕
@@ -277,6 +287,20 @@ export default function PlacementTable({
           </div>
 
           <button
+            type="button"
+            className="minimal-export-btn"
+            onClick={() => {
+              const saved = savePortalValue('placement_directory_filters', {
+                sector: selectedSector,
+                branch: selectedBranch,
+                ctcRange,
+              });
+              showToast(saved ? 'Directory filters saved.' : 'Browser storage is unavailable.', saved ? 'success' : 'info');
+            }}
+          >
+            Save filters
+          </button>
+          <button
             className="minimal-export-btn"
             onClick={handleExportCSV}
             title="Export filtered records to CSV"
@@ -285,6 +309,8 @@ export default function PlacementTable({
           </button>
         </div>
       </div>
+
+      <PlacementSource />
 
       {filteredCompanies.length === 0 ? (
         <div className="minimal-empty-state">

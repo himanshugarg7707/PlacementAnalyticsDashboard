@@ -12,6 +12,8 @@ export default function TopQuestionsModal({
   onClose,
   initialCompany = 'All',
   showToast,
+  progress,
+  onProgressChange,
 }) {
   const [selectedCompany, setSelectedCompany] = useState(initialCompany);
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -102,10 +104,10 @@ export default function TopQuestionsModal({
         {/* Clean, Simple Header */}
         <div className="clean-tq-header">
           <h2 id="tq-title" className="clean-tq-title">
-            Top Companies Mostly Asked Questions
+            Interview Questions by Company
           </h2>
           <p className="clean-tq-subtitle">
-            Frequently asked technical and conceptual questions from top recruiters.
+            Browse recruiter-specific technical and conceptual practice questions.
           </p>
         </div>
 
@@ -127,6 +129,7 @@ export default function TopQuestionsModal({
             <input
               type="text"
               placeholder="Search questions, companies, or topics..."
+              aria-label="Search questions, companies, or topics"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="clean-tq-search-input"
@@ -160,10 +163,11 @@ export default function TopQuestionsModal({
         </div>
 
         {/* Company Filter Tabs */}
-        <div className="clean-tq-company-tabs" role="tablist">
+        <div className="clean-tq-company-tabs" role="group" aria-label="Filter by company">
           <button
             type="button"
             className={`clean-tq-company-chip ${selectedCompany === 'All' ? 'active' : ''}`}
+            aria-pressed={selectedCompany === 'All'}
             onClick={() => setSelectedCompany('All')}
           >
             All Companies
@@ -173,6 +177,7 @@ export default function TopQuestionsModal({
               key={comp}
               type="button"
               className={`clean-tq-company-chip ${selectedCompany === comp ? 'active' : ''}`}
+              aria-pressed={selectedCompany === comp}
               onClick={() => setSelectedCompany(comp)}
             >
               <CompanyLogo company={{ name: comp, sector: 'Technology' }} size={16} />
@@ -243,6 +248,19 @@ export default function TopQuestionsModal({
                     >
                       {isExpanded ? 'Hide Answer ▲' : 'View Answer / Approach ▼'}
                     </button>
+
+                    <label className="question-progress">
+                      Progress
+                      <select
+                        aria-label={`Progress for question ${idx + 1}`}
+                        value={progress[q.id] || ''}
+                        onChange={(event) => onProgressChange(q.id, event.target.value)}
+                      >
+                        <option value="">To do</option>
+                        <option>Attempted</option>
+                        <option>Revised</option>
+                      </select>
+                    </label>
 
                     <button
                       type="button"
