@@ -1,4 +1,6 @@
+import { memo } from 'react';
 import { companies, collegeInfo } from '../data/placementData';
+import PlacementSource from './student/PlacementSource';
 
 const summaryStats = [
   { label: 'Highest package', value: `₹${collegeInfo.highestPackage} LPA` },
@@ -7,7 +9,7 @@ const summaryStats = [
   { label: 'Recruiters', value: collegeInfo.totalCompanies.toLocaleString() },
 ];
 
-export default function HeroSection() {
+function HeroSection({ college }) {
   return (
     <section className="portal-overview hero-section" aria-labelledby="portal-title">
       <img
@@ -23,26 +25,43 @@ export default function HeroSection() {
         <div className="portal-overview-heading">
           <div>
             <p className="portal-eyebrow">Campus recruiting data</p>
-            <h1 id="portal-title">All Data One Place</h1>
+            <h1 id="portal-title">{college.placement ? 'IIT Bombay' : college.shortName}</h1>
             <p className="portal-description">
-              Compare employers, compensation, branch results, and hiring trends in one place.
+              {college.placement ? 'Compare employers, compensation, branch results, and hiring trends in one place.' : college.name === college.shortName ? null : college.name}
             </p>
           </div>
-          <span className="data-period">IIT Bombay · {collegeInfo.session}</span>
+          {college.placement && <span className="data-period">{college.shortName} · {college.placement.session}</span>}
         </div>
 
-        <div className="overview-stats" aria-label="Career outcome summary">
-          {summaryStats.map(({ label, value }) => (
-            <div className="overview-stat" key={label}>
-              <span>{label}</span>
-              <strong>{value}</strong>
+        {college.demo && (
+          <>
+
+            <div className="overview-stats" aria-label="Campus summary">
+              {Object.entries(college.demo.metrics).map(([label, value]) => (
+                <div className="overview-stat" key={label}><span>{label}</span><strong>{value.toLocaleString('en-IN')}</strong></div>
+              ))}
             </div>
-          ))}
-        </div>
-        <p className="coverage-note">
-          {companies.length} recruiter records · Summary figures are institute-wide totals.
-        </p>
+          </>
+        )}
+        {college.placement && (
+          <>
+            <div className="overview-stats" aria-label="Career outcome summary">
+              {summaryStats.map(({ label, value }) => (
+                <div className="overview-stat" key={label}>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </div>
+              ))}
+            </div>
+            <p className="coverage-note">
+              {companies.length} recruiter records · Summary figures are institute-wide totals.
+            </p>
+            <PlacementSource />
+          </>
+        )}
       </div>
     </section>
   );
 }
+
+export default memo(HeroSection);

@@ -1,163 +1,102 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getCollege } from '../data/colleges';
+import { useCallback, useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import {
-  branches as fallbackBranches,
-  collegeInfo as fallbackCollegeInfo,
-  companies as fallbackCompanies,
-  sectorWiseData as fallbackSectorWiseData,
-  yearWiseTrend as fallbackYearWiseTrend,
-} from '../data/placementData';
-import useAsyncResource from '../hooks/useAsyncResource';
-import { clearSavedUser, getSavedUser, saveUser } from '../services/authStorage';
-import { fetchPlacementData } from '../services/placementApi';
-import {
-  getPortalList,
-  getSavedCollege,
-  getShortlist,
-  saveCollege,
-  savePortalValue,
-  saveShortlist,
-} from '../services/portalStorage';
-
-const PortalContext = createContext(null);
-
-const INITIAL_PLACEMENT_DATA = {
-  collegeInfo: fallbackCollegeInfo,
-  companies: fallbackCompanies,
-  branches: fallbackBranches,
-  yearWiseTrend: fallbackYearWiseTrend,
-  sectorWiseData: fallbackSectorWiseData,
-};
+  dismissToast as dismissToastAction,
+  fetchPlacements,
+  loginUser,
+  logoutUser,
+  selectCollege as selectCollegeAction,
+  showToast as showToastAction,
+  toggleShortlist as toggleShortlistAction,
+  updateQuestionProgress as updateQuestionProgressAction,
+} from '../store/slices/portalSlice';
 
 export function PortalProvider({ children }) {
-  const [authUser, setAuthUser] = useState(getSavedUser);
-  const [college, setCollege] = useState(() => getCollege(getSavedCollege()));
-  const [shortlisted, setShortlisted] = useState(getShortlist);
-  const [toast, setToast] = useState(null);
-
-  const account = authUser?.email?.toLowerCase() || 'guest';
-  const progressKey = `placement_student_progress:${account}`;
-  const [savedProgress, setSavedProgress] = useState(() => getPortalList(progressKey));
-
-  const {
-    data: placementData,
-    status: placementStatus,
-    error: placementError,
-    refetch: refetchPlacements,
-  } = useAsyncResource(fetchPlacementData, { initialData: INITIAL_PLACEMENT_DATA });
-
-  const questionProgress = useMemo(
-    () => Object.fromEntries(savedProgress.map(({ id, status }) => [id, status])),
-    [savedProgress]
-  );
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    saveShortlist(shortlisted);
-  }, [shortlisted]);
+    const promise = dispatch(fetchPlacements());
+    return () => {
+      promise.abort();
+    };
+  }, [dispatch]);
 
-  const showToast = useCallback((message, type = 'info') => {
-    setToast({ message, type });
-  }, []);
+  return children;
+}
+
+export function usePortal() {
+  const dispatch = useDispatch();
+  const portal = useSelector((state) => state.portal);
+
+  const account = portal.authUser?.email?.toLowerCase() || 'guest';
+
+  const questionProgress = useMemo(
+    () => Object.fromEntries(portal.savedProgress.map(({ id, status }) => [id, status])),
+    [portal.savedProgress]
+  );
+
+  const showToast = useCallback(
+    (message, type = 'info') => {
+      dispatch(showToastAction({ message, type }));
+    },
+    [dispatch]
+  );
 
   const dismissToast = useCallback(() => {
-    setToast(null);
-  }, []);
+    dispatch(dismissToastAction());
+  }, [dispatch]);
 
-  const login = useCallback((user) => {
-    setAuthUser(user);
-    setSavedProgress(getPortalList(`placement_student_progress:${user.email.toLowerCase()}`));
-    saveUser(user);
-  }, []);
+  const login = useCallback(
+    (user) => {
+      dispatch(loginUser(user));
+    },
+    [dispatch]
+  );
 
   const logout = useCallback(() => {
-    setAuthUser(null);
-    setSavedProgress(getPortalList('placement_student_progress:guest'));
-    clearSavedUser();
-  }, []);
+    dispatch(logoutUser());
+  }, [dispatch]);
 
-  const selectCollege = useCallback((nextCollegeId) => {
-    setCollege(getCollege(nextCollegeId));
-    saveCollege(nextCollegeId);
-  }, []);
+  const selectCollege = useCallback(
+    (nextCollegeId) => {
+      dispatch(selectCollegeAction(nextCollegeId));
+    },
+    [dispatch]
+  );
 
   const toggleShortlist = useCallback(
     (companyId) => {
-      const list = placementData?.companies || fallbackCompanies;
-      const company = list.find((c) => c.id === companyId);
-      setShortlisted((prev) => {
-        if (prev.includes(companyId)) {
-          showToast(`Removed ${company?.name || 'company'} from shortlist`, 'info');
-          return prev.filter((id) => id !== companyId);
-        }
-        showToast(`Added ${company?.name || 'company'} to target shortlist! ⭐`, 'bookmark');
-        return [...prev, companyId];
-      });
+      dispatch(toggleShortlistAction(companyId));
     },
-    [placementData?.companies, showToast]
+    [dispatch]
   );
 
   const updateQuestionProgress = useCallback(
     (id, status) => {
-      setSavedProgress((prev) => {
-        const nextProgress = prev.filter((item) => item.id !== id);
-        if (status) nextProgress.push({ id, status });
-        if (!savePortalValue(progressKey, nextProgress)) {
-          showToast('Browser storage is unavailable. Progress is saved for this visit only.');
-        }
-        return nextProgress;
-      });
+      dispatch(updateQuestionProgressAction({ id, status }));
     },
-    [progressKey, showToast]
+    [dispatch]
   );
 
-  const value = useMemo(
-    () => ({
-      authUser,
-      account,
-      college,
-      selectCollege,
-      shortlisted,
-      toggleShortlist,
-      toast,
-      showToast,
-      dismissToast,
-      login,
-      logout,
-      questionProgress,
-      updateQuestionProgress,
-      placementData: placementData || INITIAL_PLACEMENT_DATA,
-      placementStatus,
-      placementError,
-      refetchPlacements,
-    }),
-    [
-      authUser,
-      account,
-      college,
-      selectCollege,
-      shortlisted,
-      toggleShortlist,
-      toast,
-      showToast,
-      dismissToast,
-      login,
-      logout,
-      questionProgress,
-      updateQuestionProgress,
-      placementData,
-      placementStatus,
-      placementError,
-      refetchPlacements,
-    ]
-  );
+  const refetchPlacements = useCallback(() => dispatch(fetchPlacements()), [dispatch]);
 
-  return <PortalContext.Provider value={value}>{children}</PortalContext.Provider>;
-}
-
-export function usePortal() {
-  const context = useContext(PortalContext);
-  if (!context) {
-    throw new Error('usePortal must be used within a PortalProvider');
-  }
-  return context;
+  return {
+    authUser: portal.authUser,
+    account,
+    college: portal.college,
+    selectCollege,
+    shortlisted: portal.shortlisted,
+    toggleShortlist,
+    toast: portal.toast,
+    showToast,
+    dismissToast,
+    login,
+    logout,
+    questionProgress,
+    updateQuestionProgress,
+    placementData: portal.placementData,
+    placementStatus: portal.placementStatus,
+    placementError: portal.placementError,
+    refetchPlacements,
+  };
 }

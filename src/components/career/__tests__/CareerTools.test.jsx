@@ -1,5 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { Provider } from 'react-redux';
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { createPortalStore } from '../../../store';
 import { validateOpening, getCalendarEvents } from '../../../utils/openings';
 import { OpeningsProvider } from '../../../context/OpeningsContext';
 import RecruiterDashboard from '../RecruiterDashboard';
@@ -34,7 +36,13 @@ describe('Career workflows', () => {
   it('requests the selected campus and displays API errors with retry', async () => {
     const fetch = vi.fn().mockRejectedValue(new Error('Offline'));
     vi.stubGlobal('fetch', fetch);
-    render(<OpeningsProvider campusId="chitkara-punjab"><RecruiterDashboard /></OpeningsProvider>);
+    render(
+      <Provider store={createPortalStore()}>
+        <OpeningsProvider campusId="chitkara-punjab">
+          <RecruiterDashboard />
+        </OpeningsProvider>
+      </Provider>
+    );
     expect(await screen.findByRole('alert')).toHaveTextContent('Offline');
     expect(fetch.mock.calls[0][0]).toBe('/api/openings?campus=chitkara-punjab');
     fireEvent.click(screen.getByText('Retry openings'));

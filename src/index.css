@@ -172,7 +172,7 @@ button, input, select {
   color: var(--portal-ink, var(--text-main));
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 0;
   cursor: pointer;
   user-select: none;
   opacity: 1;
@@ -184,7 +184,15 @@ button, input, select {
   opacity: 0.88;
 }
 
-.nav-brand-mark {
+.placement-analytics-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.placement-analytics-mark {
   width: 28px;
   height: 28px;
   flex: 0 0 auto;
@@ -195,15 +203,15 @@ button, input, select {
   stroke-linejoin: round;
 }
 
-.nav-brand-wordmark {
-  color: var(--portal-ink, var(--text-main));
+.placement-analytics-wordmark {
+  color: inherit;
   font-size: 14px;
   font-weight: 550;
   letter-spacing: -0.025em;
   white-space: nowrap;
 }
 
-.nav-brand-wordmark strong { font-weight: 750; }
+.placement-analytics-wordmark strong { font-weight: 750; }
 
 /* Center Navigation Tabs Container */
 .nav-center-tabs {
