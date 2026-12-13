@@ -1,4 +1,6 @@
 // Contributor: Yuvraj Yadav - Company Logo & Vector Icons
+import { memo } from 'react';
+
 const BRAND_LOGOS = {
   Google: {
     bg: '#ffffff',
@@ -142,7 +144,7 @@ const SECTOR_GRADIENTS = {
   Conglomerate: 'linear-gradient(135deg, #9333ea, #c084fc)',
 };
 
-export default function CompanyLogo({ company, size = 36 }) {
+function CompanyLogo({ company, size = 36 }) {
   const brand = BRAND_LOGOS[company.name];
 
   if (brand && brand.svg) {
@@ -205,3 +207,5 @@ export default function CompanyLogo({ company, size = 36 }) {
     </div>
   );
 }
+
+export default memo(CompanyLogo);
