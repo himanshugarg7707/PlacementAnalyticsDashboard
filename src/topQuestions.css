@@ -124,9 +124,9 @@
 }
 
 .clean-tq-modal {
-  max-width: 780px !important;
-  width: 100%;
-  max-height: 85vh !important;
+  max-width: 960px !important;
+  width: min(960px, calc(100vw - 32px));
+  max-height: min(88vh, 920px) !important;
   background: #080d11 !important;
   border: 1px solid var(--aqua-border) !important;
   border-radius: var(--radius-lg) !important;
@@ -138,7 +138,7 @@
 
 /* Modal Header */
 .clean-tq-header {
-  padding: 22px 24px 14px;
+  padding: 22px 64px 14px 26px;
   border-bottom: 1px solid var(--border-glass);
   background: rgba(10, 16, 22, 0.9);
 }
@@ -159,10 +159,11 @@
 
 /* Controls: Search & Topic Select */
 .clean-tq-controls {
-  padding: 12px 24px;
+  padding: 12px 26px;
   background: rgba(6, 10, 14, 0.95);
   border-bottom: 1px solid var(--border-glass);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
   align-items: center;
   gap: 10px;
 }
@@ -186,6 +187,7 @@
 
 .clean-tq-search-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
@@ -198,8 +200,7 @@
 }
 
 .clean-tq-dropdown-wrap {
-  width: 170px;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .clean-tq-select {
@@ -227,23 +228,14 @@
 
 /* Company Chips Row */
 .clean-tq-company-tabs {
-  padding: 8px 24px 10px;
+  padding: 12px 26px;
   background: rgba(6, 10, 14, 0.95);
   border-bottom: 1px solid var(--border-glass);
   display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-glass) transparent;
-}
-
-.clean-tq-company-tabs::-webkit-scrollbar {
-  height: 3px;
-}
-
-.clean-tq-company-tabs::-webkit-scrollbar-thumb {
-  background: var(--border-glass);
+  align-items: flex-start;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .clean-tq-company-chip {
@@ -259,6 +251,8 @@
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;
+  min-height: 32px;
+  max-width: 100%;
   transition: all 0.15s ease;
 }
 
@@ -276,9 +270,10 @@
 
 /* Question List */
 .clean-tq-list {
-  padding: 16px 24px;
+  padding: 16px 26px;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -297,6 +292,7 @@
 
 /* Question Card */
 .clean-q-card {
+  min-width: 0;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-md);
@@ -316,6 +312,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -323,6 +320,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .clean-q-company-name {
@@ -334,6 +332,10 @@
 .clean-q-meta {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   gap: 6px;
   font-size: 11px;
 }
@@ -345,6 +347,7 @@
 
 .clean-q-topic {
   color: var(--text-light);
+  overflow-wrap: anywhere;
 }
 
 .clean-q-body {
@@ -362,10 +365,12 @@
 }
 
 .clean-q-statement {
+  min-width: 0;
   font-size: 13.5px;
   font-weight: 600;
   color: #ffffff;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* Expandable Answer */
@@ -623,6 +628,21 @@
   line-height: 1.4;
 }
 
+@media (max-width: 700px) {
+  .clean-tq-modal {
+    width: calc(100vw - 24px);
+    max-height: 92vh !important;
+    max-height: 92dvh !important;
+  }
+
+  .clean-tq-header { padding: 18px 52px 12px 16px; }
+  .clean-tq-controls,
+  .clean-tq-company-tabs { padding-right: 16px; padding-left: 16px; }
+  .clean-tq-list { padding: 12px 16px; }
+  .clean-q-meta { justify-content: flex-start; }
+  .clean-q-bottom { flex-wrap: wrap; gap: 8px; }
+}
+
 @media (max-width: 600px) {
   .company-intel-grid,
   .company-market-facts,
@@ -631,7 +651,7 @@
   }
 
   .clean-tq-controls {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     align-items: stretch;
   }
   .clean-tq-dropdown-wrap {
