@@ -25,7 +25,7 @@ function HeroSection({ college }) {
         <div className="portal-overview-heading">
           <div>
             <p className="portal-eyebrow">Campus recruiting data</p>
-            <h1 id="portal-title">{college.placement ? 'All Data One Place' : college.shortName}</h1>
+            <h1 id="portal-title">{college.placement ? 'IIT Bombay' : college.shortName}</h1>
             <p className="portal-description">
               {college.placement ? 'Compare employers, compensation, branch results, and hiring trends in one place.' : college.name === college.shortName ? null : college.name}
             </p>

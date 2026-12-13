@@ -1,0 +1,176 @@
+.portal-container .student-tools {
+  display: grid;
+  gap: 16px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: 24px;
+}
+
+.student-tools, .student-tools .student-card {
+  scroll-margin-top: 140px;
+}
+
+.student-tools h2, .student-tools h3, .student-tools h4, .student-tools p,
+.student-tools ul {
+  margin: 0;
+}
+
+.student-tools p, .portal-container .placement-source {
+  color: var(--portal-muted);
+}
+
+.portal-container .placement-source {
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.portal-container .hero-content .placement-source {
+  color: #fff;
+}
+
+.portal-container .company-footer-actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.company-footer-actions .placement-source {
+  flex-basis: 100%;
+}
+
+.portal-container .student-card {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-lg);
+  background: var(--portal-surface);
+  overflow-wrap: anywhere;
+}
+
+.student-card h4 { margin-top: 10px; }
+
+.student-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+}
+
+.student-form label, .student-results > label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.student-wide { grid-column: 1 / -1; }
+
+.portal-container .student-card input:not([type="checkbox"]),
+.portal-container .student-card select,
+.portal-container .student-card textarea,
+.portal-container .question-progress select,
+.portal-container .student-jump-links button,
+.portal-container .student-card button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--portal-ink);
+  background: var(--portal-field);
+  font: inherit;
+}
+
+.student-form textarea { resize: vertical; }
+
+.portal-container .student-card button {
+  background: var(--portal-raised);
+  cursor: pointer;
+}
+
+.portal-container .student-card button:hover {
+  background: var(--portal-hover);
+}
+
+.portal-container .student-card button[type="submit"] {
+  justify-self: start;
+  font-weight: 700;
+  border-color: var(--portal-accent);
+}
+
+.student-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.student-card .student-list {
+  width: 100%;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.student-list li {
+  padding: 12px;
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-sm);
+  background: var(--portal-raised);
+}
+
+.student-list li > * + * { margin-top: 5px; }
+.student-list .student-notes { white-space: pre-wrap; }
+.student-scroll { max-height: 350px; overflow: auto; }
+
+.student-results {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+}
+
+.student-task {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.student-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.student-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.student-table-wrap th, .student-table-wrap td {
+  min-width: 120px;
+  padding: 10px;
+  border-block-end: 1px solid var(--portal-line);
+  vertical-align: top;
+}
+
+.student-card progress { max-width: 100%; accent-color: var(--portal-accent); }
+
+.portal-container .question-progress {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--portal-ink-soft);
+}
+
+.portal-container .clean-q-bottom {
+  flex-wrap: wrap;
+  gap: 8px;
+}

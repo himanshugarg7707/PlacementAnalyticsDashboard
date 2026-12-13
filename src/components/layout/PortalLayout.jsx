@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { usePortal } from '../../context/PortalContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useUiFilterStore } from '../../store/useUiFilterStore';
 import { getCollege } from '../../data/colleges';
 import { saveCollege } from '../../services/portalStorage';
 import { getCompanyRecordLabel } from '../../utils/studentPlacement';
@@ -64,19 +65,22 @@ export default function PortalLayout() {
     placementData,
   } = usePortal();
 
-  const [activeTab, setActiveTab] = useState(() => {
-    if (tabId && HASH_MAP[tabId.toLowerCase()]) {
-      return HASH_MAP[tabId.toLowerCase()];
-    }
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const tab = getTabFromHash(window.location.hash);
-      if (tab) return tab;
-    }
-    return 'recruiters';
-  });
+  const activeTab = useUiFilterStore((state) => state.activeTab);
+  const setActiveTab = useUiFilterStore((state) => state.setActiveTab);
+  const searchTerm = useUiFilterStore((state) => state.searchTerm);
+  const setSearchTerm = useUiFilterStore((state) => state.setSearchTerm);
+  const filterType = useUiFilterStore((state) => state.filterType);
+  const setFilterType = useUiFilterStore((state) => state.setFilterType);
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState('All');
+  useEffect(() => {
+    if (tabId && HASH_MAP[tabId.toLowerCase()]) {
+      setActiveTab(HASH_MAP[tabId.toLowerCase()]);
+    } else if (typeof window !== 'undefined' && window.location.hash) {
+      const tab = getTabFromHash(window.location.hash);
+      if (tab) setActiveTab(tab);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   const [activeModalCompany, setActiveModalCompany] = useState(null);
   const [reportTarget, setReportTarget] = useState(null);
   const [isCopyrightOpen, setIsCopyrightOpen] = useState(false);

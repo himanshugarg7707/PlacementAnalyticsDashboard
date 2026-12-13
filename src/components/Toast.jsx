@@ -1,7 +1,7 @@
 // Contributor: Yuvraj Yadav - Toast Notification Component
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 
-export default function Toast({ message, type = 'info', onClose }) {
+function Toast({ message, type = 'info', onClose }) {
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(() => {
@@ -26,3 +26,5 @@ export default function Toast({ message, type = 'info', onClose }) {
     </div>
   );
 }
+
+export default memo(Toast);

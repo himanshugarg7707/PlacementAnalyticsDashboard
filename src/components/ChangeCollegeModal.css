@@ -1,0 +1,101 @@
+.college-picker {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--portal-surface);
+  color: var(--portal-ink);
+}
+
+.college-picker::backdrop { background: rgb(0 0 0 / 62%); }
+
+.college-picker form { padding: clamp(16px, 4vw, 26px); }
+
+.college-picker h2 { margin: 0 0 14px; }
+
+.college-picker fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.college-picker legend { margin-bottom: 10px; color: var(--portal-ink-soft); }
+
+.college-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.college-option:has(:checked) {
+  border-color: var(--portal-accent);
+  background: var(--portal-raised);
+}
+
+.college-option input { accent-color: var(--portal-accent); }
+
+.college-option small {
+  display: block;
+  color: var(--portal-muted);
+}
+
+.college-picker-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.college-picker-actions button {
+  font: inherit;
+  color: inherit;
+  background: var(--portal-raised);
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.college-picker-actions button[type="submit"] {
+  border-color: var(--portal-accent);
+  font-weight: 700;
+}
+
+.college-search {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.college-picker fieldset {
+  max-height: min(46dvh, 410px);
+  overflow: auto;
+  padding: 3px;
+}
+
+.college-picker .college-search input {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--portal-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--portal-ink);
+  background: var(--portal-field);
+  font: inherit;
+}
+
+.college-picker-actions button:disabled {
+  opacity: .55;
+  cursor: default;
+}

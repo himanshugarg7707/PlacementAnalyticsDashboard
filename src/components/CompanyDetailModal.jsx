@@ -1,7 +1,10 @@
 // Contributor: Himanshu Garg - Company Detail Modal & Interview Questions
 import { useEffect, useState, useMemo } from 'react';
+import CampusCompanyProfile from './campus/CampusCompanyProfile';
 import CompanyLogo from './CompanyLogo';
-import { collegeInfo, detailedRecruiterProfiles } from '../data/placementData';
+import { collegeInfo } from '../data/placementData';
+import { getRecruiterProfile } from '../utils/studentPlacement';
+import PlacementSource from './student/PlacementSource';
 import { TOP_COMPANY_QUESTIONS } from '../data/topCompanyQuestions';
 
 const MASS_HIRING_OFFER_THRESHOLD = 25;
@@ -12,6 +15,7 @@ export default function CompanyDetailModal({
   isShortlisted = false,
   onToggleShortlist,
   onOpenAllQuestions,
+  onReport,
   showToast,
 }) {
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'questions' | 'rounds'
@@ -29,16 +33,7 @@ export default function CompanyDetailModal({
     };
   }, [onClose]);
 
-  // Find detailed recruiter profile if available
-  const profile = useMemo(() => {
-    if (!company) return null;
-    return detailedRecruiterProfiles.find(
-      (p) =>
-        p.companyId === company.id ||
-        p.name.toLowerCase().includes(company.name.toLowerCase()) ||
-        company.name.toLowerCase().includes(p.name.toLowerCase())
-    );
-  }, [company]);
+  const profile = company ? getRecruiterProfile(company.id) : null;
 
   // Find mostly asked questions for this company
   const companyQuestions = useMemo(() => {
@@ -127,7 +122,7 @@ export default function CompanyDetailModal({
                   {company.status}
                 </span>
                 <span className={`clean-badge ${company.type.toLowerCase().replace(' ', '-')}`}>
-                  {company.type} Tier
+                  {company.records ? company.campusName : company.type + ' Tier'}
                 </span>
               </div>
             </div>
@@ -172,7 +167,7 @@ export default function CompanyDetailModal({
                     High-Frequency Interview Questions for {company.name}
                   </h3>
                   <span className="modal-section-badge">
-                    Verified from IIT Bombay Placement Drives
+                    Company practice questions
                   </span>
                 </div>
 
@@ -180,7 +175,7 @@ export default function CompanyDetailModal({
                   <button
                     type="button"
                     className="minimal-copy-btn"
-                    onClick={onOpenAllQuestions}
+                    onClick={() => onOpenAllQuestions('All')}
                   >
                     View All Companies ↗
                   </button>
@@ -197,7 +192,7 @@ export default function CompanyDetailModal({
                     <button
                       type="button"
                       className="reset-btn-pill"
-                      onClick={onOpenAllQuestions}
+                      onClick={() => onOpenAllQuestions('All')}
                     >
                       Browse Master Question Bank
                     </button>
@@ -287,7 +282,8 @@ export default function CompanyDetailModal({
             </div>
           )}
 
-          {activeTab === 'rounds' && (
+          {activeTab === 'rounds' && company.records && <p>Campus hiring rounds have not been published in the linked records.</p>}
+          {activeTab === 'rounds' && !company.records && (
             <div className="company-modal-rounds-group">
               <h3 className="modal-section-title" style={{ marginBottom: '12px' }}>
                 Recruitment Evaluation Pipeline ({defaultEvaluationStages.length} Stages)
@@ -323,7 +319,8 @@ export default function CompanyDetailModal({
             </div>
           )}
 
-          {activeTab === 'overview' && (
+          {activeTab === 'overview' && company.records && <CampusCompanyProfile company={company} />}
+          {activeTab === 'overview' && !company.records && (
             <div className="company-modal-overview-group">
               <div className="company-intel-grid">
                 <div className="company-intel-card">
@@ -417,7 +414,7 @@ export default function CompanyDetailModal({
                 <div className="modal-stat-box">
                   <span className="m-label">CTC Package</span>
                   <span className="m-value highlight-ctc font-mono">₹{company.ctc} LPA</span>
-                  <span className="m-sub">{company.type} Tier</span>
+                  <span className="m-sub">{company.records ? company.campusName : company.type + ' Tier'}</span>
                 </div>
                 <div className="modal-stat-box">
                   <span className="m-label">Campus Hires</span>
@@ -449,8 +446,12 @@ export default function CompanyDetailModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="modal-footer" style={{ justifyContent: 'space-between' }}>
-          <div>
+        <div className="modal-footer company-footer-actions">
+          {!company.records && <PlacementSource profile={Boolean(profile)} />}
+          <div className="student-actions">
+            {onReport && (
+              <button type="button" className="btn-secondary" onClick={onReport}>Report incorrect info</button>
+            )}
             {onOpenAllQuestions && (
               <button
                 type="button"

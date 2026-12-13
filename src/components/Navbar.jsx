@@ -19,7 +19,7 @@ export default function Navbar({
   tabs = [
     { id: 'recruiters', label: 'Recruiters' },
     { id: 'branches', label: 'Branches' },
-    { id: 'insights', label: 'Insights' },
+    { id: 'insights', label: 'Insights' }, 
   ],
 }) {
   const [scrolled, setScrolled] = useState(false);

@@ -1,69 +1,77 @@
 // Contributor: Alankrit Narang - Change College Modal
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { colleges } from '../data/colleges';
+import './ChangeCollegeModal.css';
 
-export default function ChangeCollegeModal({
-  title = 'Feature Coming Soon',
-  description = 'This feature is currently under development. Stay tuned for future updates!',
-  badge = 'Coming Soon',
-  emoji = '✨',
-  onClose,
-}) {
+export default function ChangeCollegeModal({ college, onChange, onClose }) {
+  const dialogRef = useRef(null);
+  const [search, setSearch] = useState('');
+  const [selectedId, setSelectedId] = useState(college.id);
+
+  const matchingColleges = colleges.filter((option) =>
+    `${option.shortName} ${option.name}`.toLowerCase().includes(search.trim().toLowerCase())
+  );
+  const hasSelection = matchingColleges.some((option) => option.id === selectedId);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
+    const dialog = dialogRef.current;
+    const opener = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = 'hidden';
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
 
   return (
-    <div
-      className="modal-overlay"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="coming-soon-title"
+    <dialog
+      ref={dialogRef}
+      className="college-picker"
+      aria-labelledby="college-picker-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <div
-        className="modal-content simple-coming-soon-modal"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          className="modal-close-btn"
-          onClick={onClose}
-          aria-label="Close modal"
-        >
-          ✕
-        </button>
-
-        <div className="simple-coming-soon-body">
-          <div className="coming-soon-icon-ring">
-            <span className="coming-soon-emoji">{emoji}</span>
-          </div>
-
-          <span className="coming-soon-badge">{badge}</span>
-
-          <h2 id="coming-soon-title" className="simple-coming-soon-heading">
-            {title}
-          </h2>
-
-          <p className="simple-coming-soon-text">
-            {description}
-          </p>
-
-          <button
-            type="button"
-            className="btn-primary simple-coming-soon-btn"
-            onClick={onClose}
-          >
-            Got It
-          </button>
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        if (hasSelection) onChange(selectedId);
+      }}>
+        <h2 id="college-picker-title">Change college</h2>
+        <label className="college-search">
+          Search colleges
+          <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+        </label>
+        <fieldset>
+          <legend>Select a campus</legend>
+          {matchingColleges.length === 0 && <p role="status">No colleges match your search.</p>}
+          {matchingColleges.map((option) => (
+            <label className="college-option" key={option.id}>
+              <input
+                type="radio"
+                name="college"
+                value={option.id}
+                checked={selectedId === option.id}
+                onChange={() => setSelectedId(option.id)}
+              />
+              <span>
+                <strong>{option.shortName}</strong>
+                <small>{option.placement ? option.placement.session + ' placement records' : 'Published placement sources'}</small>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="college-picker-actions">
+          <button type="button" onClick={onClose}>Cancel</button>
+          <button type="submit" disabled={!hasSelection}>Switch college</button>
         </div>
-      </div>
-    </div>
+      </form>
+    </dialog>
   );
 }

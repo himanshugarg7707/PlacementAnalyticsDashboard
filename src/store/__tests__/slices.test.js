@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createPortalStore } from '../index';
+import { useUiFilterStore } from '../useUiFilterStore';
 import { setTheme, toggleTheme } from '../slices/themeSlice';
 import {
   dismissToast,
@@ -39,5 +40,19 @@ describe('Redux Toolkit store & slices', () => {
 
     store.dispatch(logoutUser());
     expect(store.getState().portal.authUser).toBeNull();
+  });
+
+  it('updates and resets UI filter state in Zustand store', () => {
+    useUiFilterStore.getState().setActiveTab('branches');
+    useUiFilterStore.getState().setSearchTerm('Google');
+    useUiFilterStore.getState().setFilterType('Super Dream');
+
+    expect(useUiFilterStore.getState().activeTab).toBe('branches');
+    expect(useUiFilterStore.getState().searchTerm).toBe('Google');
+    expect(useUiFilterStore.getState().filterType).toBe('Super Dream');
+
+    useUiFilterStore.getState().resetFilters();
+    expect(useUiFilterStore.getState().searchTerm).toBe('');
+    expect(useUiFilterStore.getState().filterType).toBe('All');
   });
 });

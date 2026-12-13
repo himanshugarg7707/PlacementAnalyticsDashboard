@@ -10,6 +10,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (id.includes('zustand')) return 'zustand-vendor';
             if (id.includes('@reduxjs/toolkit') || id.includes('react-redux') || id.includes('redux')) {
               return 'redux-vendor';
             }

@@ -347,7 +347,7 @@ export const detailedRecruiterProfiles = [
     benefitsPackage: ["Annual Discretionary Performance Bonus", "Global Healthcare Coverage", "Tuition Reimbursement", "Executive Wellness Program"],
   },
   {
-    companyId: 5,
+    companyId: 10,
     name: "Qualcomm India",
     globalHq: "San Diego, California, USA",
     indiaOffices: ["Hyderabad", "Bengaluru", "Chennai", "Noida"],
@@ -373,7 +373,7 @@ export const detailedRecruiterProfiles = [
     benefitsPackage: ["Annual Incentive Plan", "Employee Stock Option Plan", "Patent Incentive Awards", "Higher Education Sponsorship"],
   },
   {
-    companyId: 6,
+    companyId: 11,
     name: "Texas Instruments (TI)",
     globalHq: "Dallas, Texas, USA",
     indiaOffices: ["Bengaluru"],
@@ -425,7 +425,7 @@ export const detailedRecruiterProfiles = [
     benefitsPackage: ["Annual AIP Bonus", "Adobe RSU Grant", "Wellness Subsidy", "Generous Sabbatical Program"],
   },
   {
-    companyId: 8,
+    companyId: 12,
     name: "Deloitte Consulting",
     globalHq: "London, UK / New York, USA",
     indiaOffices: ["Hyderabad", "Bengaluru", "Mumbai", "Gurugram", "Kolkata"],
