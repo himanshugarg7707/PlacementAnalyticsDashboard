@@ -22,16 +22,30 @@ describe('Career workflows', () => {
     expect(events[1].title).toContain('Student company');
     expect(events.map(item => item.date)).toEqual(['2026-12-20', '2026-12-22', '2026-12-24']);
   });
+  it('blocks empty saves and downloads and limits phone input to digits', () => {
+    render(<ResumeBuilder account="validation" />);
+    fireEvent.click(screen.getByText('Save resume'));
+    expect(localStorage.getItem('placement_resume:validation')).toBeNull();
+    expect(screen.getByText('Phone is required.')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Phone *'), { target: { value: 'ab987654321012' } });
+    expect(screen.getByLabelText('Phone *')).toHaveValue('9876543210');
+    fireEvent.change(screen.getByLabelText('Email *'), { target: { value: 'wrong@email' } });
+    fireEvent.click(screen.getByText('Download resume'));
+    expect(screen.getByLabelText('Email *')).toHaveAttribute('aria-invalid', 'true');
+  });
   it('saves and reloads a resume per account', () => {
     const { unmount } = render(<ResumeBuilder account="student-a" />);
-    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Student A' } });
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@example.com' } });
+    fireEvent.change(screen.getByLabelText('Full name *'), { target: { value: 'Student A' } });
+    fireEvent.change(screen.getByLabelText('Email *'), { target: { value: 'a@example.com' } });
+    for (const [label, value] of [['Phone *', '9876543210'], ['Portfolio / LinkedIn URL *', 'https://example.com'], ['Education *', 'B.E.'], ['Skills *', 'React'], ['Projects *', 'Portal'], ['Experience / internships *', 'Not yet'], ['Achievements *', 'Not yet']]) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
     fireEvent.click(screen.getByText('Save resume'));
     unmount();
     const view = render(<ResumeBuilder account="student-a" />);
-    expect(screen.getByLabelText('Full name')).toHaveValue('Student A');
+    expect(screen.getByLabelText('Full name *')).toHaveValue('Student A');
     view.unmount(); render(<ResumeBuilder account="student-b" />);
-    expect(screen.getByLabelText('Full name')).toHaveValue('');
+    expect(screen.getByLabelText('Full name *')).toHaveValue('');
   });
   it('requests the selected campus and displays API errors with retry', async () => {
     const fetch = vi.fn().mockRejectedValue(new Error('Offline'));

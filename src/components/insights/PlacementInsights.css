@@ -29,3 +29,19 @@
  .portal-container #insights .leaderboard-row { grid-template-columns:22px 32px minmax(0,1fr); gap:8px; }
  .portal-container #insights .lb-ctc,.portal-container #insights .lb-hires { grid-column:3; }
 }
+
+.portal-container #insights .tier-bar-chart { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); align-items:end; gap:clamp(8px,2vw,28px); padding:24px 0 4px; }
+.portal-container #insights .tier-bar-col { display:grid; grid-template-rows:auto 180px auto; gap:10px; min-width:0; text-align:center; }
+.portal-container #insights .tier-bar-count { color:var(--portal-ink); font-weight:700; }
+.portal-container #insights .tier-bar-track { display:flex; align-items:flex-end; justify-content:center; height:180px; background:var(--portal-raised); border-radius:8px; overflow:hidden; }
+.portal-container #insights .tier-bar-fill { width:100%; max-width:100px; min-height:0; border-radius:6px 6px 0 0; }
+.portal-container #insights .tier-bar-label { color:var(--portal-ink-soft); font-size:.82rem; overflow-wrap:anywhere; }
+.portal-container #insights .trend-table-wrapper { overflow-x:auto; width:100%; }
+.portal-container #insights .trend-table { width:100%; border-collapse:collapse; text-align:left; }
+.portal-container #insights .trend-table th,.portal-container #insights .trend-table td { padding:12px; white-space:nowrap; border-bottom:1px solid var(--portal-line); color:var(--portal-ink); }
+.portal-container #insights .trend-table th { background:var(--portal-raised); }
+@media(max-width:500px) {
+ .portal-container #insights .tier-bar-col { grid-template-rows:auto 130px auto; }
+ .portal-container #insights .tier-bar-track { height:130px; }
+ .portal-container #insights .tier-bar-label { font-size:.68rem; }
+}
