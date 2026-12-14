@@ -1,3 +1,4 @@
+import './PlacementInsights.css';
 import { useMemo, useState } from 'react';
 import { companies, branches, collegeInfo, sectorWiseData, yearWiseTrend } from '../../data/placementData';
 import { getBranchPlacementRate, getPercentChange, getPlacementRate } from '../../utils/placementCalculations';
