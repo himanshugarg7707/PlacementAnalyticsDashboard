@@ -28,7 +28,7 @@ function Footer({ college, onOpenLegal }) {
           </a>
         </div>}
 
-        {college.demo && <p className="footer-demo-note">*Demo data</p>}
+        <p className="footer-demo-note">*Demo data</p>
 
         <div className="footer-copy font-mono">
           <span>© {currentYear} Placement Analytics</span>
